@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Cyberquarium // Synthwave Retro Aquarium</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#00f0ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <!-- Retro Grid Background & Scanline Overlays -->
+  <div class="grid-bg"></div>
+  <div class="scanlines"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- Main Game Container -->
+  <div class="game-container">
+    
+    <!-- Top HUD / Shop Panel -->
+    <div class="hud-panel">
+      <!-- Credit Container -->
+      <div class="credit-container">
+        <span class="credit-label">System Credits</span>
+        <span id="credit-amount" class="credit-amount">0</span>
+        <span id="level-display" style="font-size: 8px; color: var(--neon-cyan); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; font-family: var(--font-mono);">NODE: LOCAL_GRID // 01</span>
+      </div>
+
+      <!-- Shop Menu -->
+      <div class="shop-menu">
+        <!-- Buy Guppy -->
+        <div id="shop-guppy" class="shop-item" title="Deploy a new Data Guppy to generate credits">
+          <span class="shop-item-icon">🐠</span>
+          <span class="shop-item-name">Data-Guppy</span>
+          <span id="price-guppy" class="shop-item-price">$100</span>
+        </div>
+
+        <!-- Buy Cyber-Turtle -->
+        <div id="shop-miner" class="shop-item" title="Deploy a Cyber-Turtle (Eats small Data-Guppies, outputs Crypto-Tokens)">
+          <span class="shop-item-icon">🐢</span>
+          <span class="shop-item-name">Cyber-Turtle</span>
+          <span id="price-miner" class="shop-item-price">$1,000</span>
+        </div>
+
+        <!-- Upgrade Food Quality -->
+        <div id="shop-food-val" class="shop-item" title="Upgrade data packets to be more nutritious">
+          <span id="lbl-food-val-lv" class="shop-item-level">Lvl 1</span>
+          <span class="shop-item-icon">💾</span>
+          <span class="shop-item-name">Data Pack</span>
+          <span id="price-food-val" class="shop-item-price">$200</span>
+        </div>
+
+        <!-- Upgrade Food Capacity (Limit) -->
+        <div id="shop-food-cap" class="shop-item" title="Increase maximum simultaneous downloadable data packets">
+          <span id="lbl-food-cap-lv" class="shop-item-level">Lvl 1</span>
+          <span class="shop-item-icon">📡</span>
+          <span class="shop-item-name">Bandwidth</span>
+          <span id="price-food-cap" class="shop-item-price">$300</span>
+        </div>
+
+        <!-- Upgrade Laser Power -->
+        <div id="shop-laser" class="shop-item" title="Upgrade firewall weapon laser damage">
+          <span id="lbl-laser-lv" class="shop-item-level">Lvl 1</span>
+          <span class="shop-item-icon">⚡</span>
+          <span class="shop-item-name">Firewall</span>
+          <span id="price-laser" class="shop-item-price">$1,000</span>
+        </div>
+
+        <!-- Install Helper Daemon -->
+        <div id="shop-helper" class="shop-item" title="Install Glitch-Jelly Daemon to auto-collect credits">
+          <span class="shop-item-icon">👾</span>
+          <span class="shop-item-name">Glitch Jelly</span>
+          <span id="price-helper" class="shop-item-price">$500</span>
+        </div>
+
+        <!-- Install Shield Daemon -->
+        <div id="shop-shield" class="shop-item" title="Install Poly-Shield Daemon to protect guppies from viruses">
+          <span class="shop-item-icon">🛡️</span>
+          <span class="shop-item-name">Poly Shield</span>
+          <span id="price-shield" class="shop-item-price">$1,500</span>
+        </div>
+
+        <!-- Buy Decryption Key (Egg) -->
+        <div id="shop-decryptor" class="shop-item decryptor" title="Purchase Decryption Keys to clear this level">
+          <div class="decrypt-dots">
+            <div id="dot-1" class="dot"></div>
+            <div id="dot-2" class="dot"></div>
+            <div id="dot-3" class="dot"></div>
+          </div>
+          <span class="shop-item-icon">🔑</span>
+          <span class="shop-item-name">Decryptor</span>
+          <span id="price-decryptor" class="shop-item-price">$2,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Play Area / Tank Canvas -->
+    <div class="play-area" id="play-area">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Threat Alert overlay -->
+      <div id="threat-alert" class="cyber-alert">
+        <h2>System Threat!</h2>
+        <p>Virus Breached Firewall. PURGE DETECTED.</p>
+      </div>
+
+      <!-- Start Screen -->
+      <div id="start-screen" class="overlay-screen">
+        <div class="logo-container">
+          <h1 class="logo-main">Cyberquarium</h1>
+          <h2 class="logo-sub">// Synthwave Hack-Tank</h2>
+        </div>
+        
+        <div class="instructions-panel">
+          <h3>[ SYSTEM DIAGNOSTICS & CONTROLS ]</h3>
+          <ul>
+            <li>Click the play area to release <span class="bold-green">Data Packets</span> (costs <span class="bold-cyan">$5</span>).</li>
+            <li>Deploy <span class="bold-cyan">Data-Guppies</span>. Keep them fed so they grow and output <span class="bold-green">Credits</span>.</li>
+            <li>Hover/Click on <span class="bold-green">Credits</span> to harvest cash for upgrades.</li>
+            <li>Purchase <span class="bold-cyan">Daemons</span> (pets) to auto-collect credits or shield creatures.</li>
+            <li>Click rapidly on incoming red <span class="bold-pink">Malware Viruses</span> to shoot them down before they corrupt your guppies.</li>
+            <li>Acquire 3 <span class="bold-pink">Decryption Keys</span> to clear the grid & compile the win code.</li>
+          </ul>
+        </div>
+
+        <button id="btn-start" class="cyber-btn">Compile Cyberquarium</button>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="gameover-screen" class="overlay-screen hidden">
+        <div class="logo-container">
+          <h1 class="logo-main defeat-title">System Failure</h1>
+          <h2 class="logo-sub">// Firewall fully breached</h2>
+        </div>
+        <p>All data entities have been purged by Malware.</p>
+        <button id="btn-restart" class="cyber-btn pink">Reboot System</button>
+      </div>
+
+      <!-- Victory Screen -->
+      <div id="victory-screen" class="overlay-screen hidden">
+        <div class="logo-container">
+          <h1 class="logo-main victory-title">System Cleared</h1>
+          <h2 class="logo-sub">// Decryption Complete</h2>
+        </div>
+        <p>Cyberquarium fully compiled and secured.</p>
+        <button id="btn-next" class="cyber-btn">Next Cyber-Grid</button>
+      </div>
+
+      <!-- HUD Footer (Float in play area corner) -->
+      <div class="hud-footer">
+        <button id="btn-mute" class="hud-btn" title="Toggle Sound Synth">🔊</button>
+        <button id="btn-pause" class="hud-btn" title="Pause System">⏸</button>
+        <div id="status-helper" class="daemon-info" style="display: none;">
+          <span class="daemon-icon">👾</span> Jelly: online
+        </div>
+        <div id="status-shield" class="daemon-info" style="display: none;">
+          <span class="daemon-icon" style="color: var(--neon-cyan); text-shadow: var(--cyan-glow);">🛡️</span> Shield: active
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then((reg) => console.log('Service Worker registered', reg))
+          .catch((err) => console.log('Service Worker registration failed', err));
+      });
+    }
+  </script>
+</body>
+</html>
